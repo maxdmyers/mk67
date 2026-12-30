@@ -27,7 +27,9 @@ enum Diagnostics {
         var saved = Model.Saved()
         saved.light.effect = 11
         saved.light.rainbow = true
-        for (i, k) in Layout.keys.enumerated() where i % 3 != 0 { saved.paint[k.slot] = RGB(hue: k.x / 16, saturation: 0.8) }
+        for (group, hue) in [("Letters", 0.56), ("Numbers", 0.62), ("Modifiers", 0.74), ("WASD", 0.13), ("Arrows", 0.13)] {
+            for k in Layout.groups.first(where: { $0.name == group })?.keys ?? [] { saved.paint[k.slot] = RGB(hue: hue, saturation: 0.8) }
+        }
         saved.base = [55: .key(0xE0), 118: .media(0xCD), 121: .key(0x4D)]
         let scenes: [(inout Model.Saved) -> Void] = [
             { _ in },
@@ -43,7 +45,6 @@ enum Diagnostics {
                 m.tab = tab
                 m.selectedKey = "caps"
                 if !saved.isOn { m.previewedEffect = Effect.named(18) }  // hovering while the lights are off
-                if n == 1, tab == .paint { m.previewedGroup = Layout.groups.first { $0.name == "Home row" }?.keys }
                 let host = NSHostingView(rootView: RootView(model: m).fixedSize().background(Color(nsColor: .windowBackgroundColor)))
                 let w = NSWindow(contentRect: NSRect(origin: .init(x: -5000, y: 0), size: host.fittingSize), styleMask: .borderless, backing: .buffered, defer: false)
                 w.appearance = NSAppearance(named: n == 1 ? .aqua : .darkAqua)
