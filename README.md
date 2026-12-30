@@ -15,11 +15,18 @@ The keyboard stores its own settings, so they stay when you close the app.
 
 ## Before you start
 
-- You need macOS 15 or later, and Xcode 16 or later to build the app.
+- You need macOS 15 or later. The app runs on Apple silicon and Intel Macs, but it was only tested on Apple silicon.
 - Connect the keyboard with its USB cable. The app can't change settings over Bluetooth or the USB dongle.
-- There is no download yet. You must build the app yourself.
 
-## Build
+## Install
+
+1. Download the zip file from the [latest release](https://github.com/maxdmyers/mk67/releases/latest) and open it.
+2. Move MK67 to your Applications folder and open it. A keyboard icon appears in the menu bar.
+3. Allow **Input Monitoring** when macOS asks. The app needs it to open the keyboard. It does not record what you type.
+
+## Build it yourself
+
+You need Xcode 16 or later.
 
 ```sh
 git clone https://github.com/maxdmyers/mk67.git
@@ -28,9 +35,7 @@ cd mk67
 open MK67.app
 ```
 
-macOS asks for **Input Monitoring** access the first time. The app needs it to open the keyboard. It does not record what you type.
-
-If you have an Apple Development certificate, the build script uses it. If not, the app is signed for local use only, and macOS can ask for access again after each build.
+If you have an Apple developer certificate, the build script uses it. If not, the app is signed for local use only, and macOS can ask for access again after each build.
 
 ## Status
 
